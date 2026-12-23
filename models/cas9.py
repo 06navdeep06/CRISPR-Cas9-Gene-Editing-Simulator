@@ -4,7 +4,6 @@ CRISPR-Cas9 Core Model
 Contains the Cas9 class and related functions for target finding and editing simulation.
 """
 from typing import List, Dict, Any, Optional, Tuple
-from Bio.Seq import Seq
 import random
 
 # Import at function level to avoid circular imports
