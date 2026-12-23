@@ -2,7 +2,6 @@
 Sequence manipulation utilities for CRISPR-Cas9 simulation.
 """
 from typing import Dict, Optional, List, Tuple
-from Bio.Seq import Seq
 
 # Import IUPAC_CODES directly from constants to avoid circular imports
 IUPAC_CODES = {
@@ -56,7 +55,12 @@ def reverse_complement(seq: str) -> str:
     Returns:
         Reverse complement of the sequence
     """
-    return str(Seq(seq).reverse_complement())
+    try:
+        from Bio.Seq import Seq
+        return str(Seq(seq).reverse_complement())
+    except ImportError:
+        complement = str.maketrans("ACGTUacgtu", "TGCAATGCAA")
+        return seq.translate(complement)[::-1]
 
 def find_pam_sites(sequence: str, pam_pattern: str) -> list:
     """
